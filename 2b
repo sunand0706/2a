@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy & Sell</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; background:#f4f4f9;}
+    header {background:#4CAF50; color:#fff; text-align:center; padding:15px;}
+    .container {width:90%; max-width:700px; margin:20px auto;}
+    form, .product {background:#fff; padding:15px; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1); margin-bottom:15px;}
+    input, textarea, button {width:100%; margin:8px 0; padding:10px;}
+    button {background:#4CAF50; color:#fff; border:none; border-radius:5px; cursor:pointer;}
+    button:hover {background:#45a049;}
+    .product button {background:#2196F3;}
+    .product button:hover {background:#0b7dda;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛒 Buy & Sell</h1>
+    <p>Post items & make quick deals</p>
+  </header>
+
+  <div class="container">
+    <form id="form">
+      <h2>Post a Product</h2>
+      <input id="title" placeholder="Product Name" required>
+      <textarea id="desc" placeholder="Product Description" required></textarea>
+      <input id="price" type="number" placeholder="Price (₹)" required>
+      <button type="submit">Publish</button>
+    </form>
+
+    <h2>Available Products</h2>
+    <div id="list"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById("form");
+    const list = document.getElementById("list");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const t = title.value, d = desc.value, p = price.value;
+      const card = document.createElement("div");
+      card.className = "product";
+      card.innerHTML = `<h3>${t}</h3><p>${d}</p><p><b>₹${p}</b></p>
+        <button onclick="buy(this)">Buy Now</button>`;
+      list.appendChild(card);
+      form.reset();
+    });
+
+    function buy(btn) {
+      alert("✅ Purchase successful!");
+      btn.outerHTML = "<p><em>Seller notified.</em></p>";
+    }
+  </script>
+</body>
+</html>
